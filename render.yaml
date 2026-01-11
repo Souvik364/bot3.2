@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: modular-telegram-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: UPI_ID
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_CREDS_PATH
+        value: /etc/secrets/google_creds.json
+      - key: PORT
+        value: 8080
+      - key: USE_MONGODB
+        value: "false"
